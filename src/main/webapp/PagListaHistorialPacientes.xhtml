@@ -1,0 +1,198 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <ui:define name="title">Pacientes</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header"><span>Historial Paciente</span></h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <h:form id="historialForm">
+                                <button type="button" id="abrirModalHistorial"
+                                        data-toggle="modal" data-target="#modalHistorial"
+                                        style="display:none"></button>
+                                <button type="button" id="abrirModalDetalleConsulta"
+                                        data-toggle="modal" data-target="#modalDetalleConsulta"
+                                        style="display:none"></button>
+                                <button type="button" id="abrirModalDetalleInternamiento"
+                                        data-toggle="modal" data-target="#modalDetalleInternamiento"
+                                        style="display:none"></button>
+                                <p:dataTable id="dataTable" value="#{historialBean.pacientes}" var="item"
+                                             paginator="true" rows="10"
+                                             emptyMessage="No hay pacientes registrados."
+                                             styleClass="table table-striped table-bordered table-hover theme-table">
+                                    <p:column headerText="Cod. Pac" sortBy="#{item.codigoPaciente}">
+                                        <h:outputText value="#{item.codigoPaciente}" />
+                                    </p:column>
+                                    <p:column headerText="Nombres" sortBy="#{item.nombres}">
+                                        <h:outputText value="#{item.nombres}" />
+                                    </p:column>
+                                    <p:column headerText="Apellidos" sortBy="#{item.apellidos}">
+                                        <h:outputText value="#{item.apellidos}" />
+                                    </p:column>
+                                    <p:column headerText="Tipo Documento" sortBy="#{item.tipoDocumento}">
+                                        <h:outputText value="#{item.tipoDocumento}" />
+                                    </p:column>
+                                    <p:column headerText="# Documento" sortBy="#{item.documentoIdentidad}">
+                                        <h:outputText value="#{item.documentoIdentidad}" />
+                                    </p:column>
+                                    <p:column headerText="Ver">
+                                        <h:commandLink action="#{historialBean.verHistorial(item.codigoPaciente)}"
+                                                       styleClass="btn btn-success" title="Ver Historial"
+                                                       rendered="#{item.cantConsultas gt 0 or item.cantInternamiento gt 0}">
+                                            <i class="fa fa-book"></i>
+                                            <f:ajax execute="@this"
+                                                    render=":historialForm:historialTitulo :historialForm:historialContenido :messages"
+                                                    onevent="historialCargado" />
+                                        </h:commandLink>
+                                        <h:panelGroup styleClass="btn btn-success disabled"
+                                                      rendered="#{item.cantConsultas eq 0 and item.cantInternamiento eq 0}">
+                                            <i class="fa fa-book"></i>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:dataTable>
+
+                                <div class="modal fade" id="modalHistorial" tabindex="-1" role="dialog"
+                                     data-backdrop="static" aria-labelledby="modalHistorialLabel">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-primary">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-hidden="true">&#215;</button>
+                                                <h:panelGroup id="historialTitulo" layout="block">
+                                                    <h4 class="modal-title" id="modalHistorialLabel">
+                                                        Paciente:
+                                                        <h:outputText value="#{historialBean.pacienteSeleccionado.nombres} #{historialBean.pacienteSeleccionado.apellidos}" />
+                                                    </h4>
+                                                </h:panelGroup>
+                                            </div>
+                                            <h:panelGroup id="historialContenido" layout="block">
+                                                <div class="modal-body">
+                                                    <ul class="nav nav-tabs" role="tablist">
+                                                        <h:panelGroup layout="none"
+                                                                      rendered="#{not empty historialBean.consultas}">
+                                                            <li role="presentation"
+                                                                class="#{not empty historialBean.consultas ? 'active' : ''}">
+                                                                <a href="#divConsulta" aria-controls="home" role="tab"
+                                                                   data-toggle="tab">Consulta</a>
+                                                            </li>
+                                                        </h:panelGroup>
+                                                        <h:panelGroup layout="none"
+                                                                      rendered="#{not empty historialBean.internamientos}">
+                                                            <li role="presentation"
+                                                                class="#{empty historialBean.consultas ? 'active' : ''}">
+                                                                <a href="#divInternamiento" aria-controls="profile" role="tab"
+                                                                   data-toggle="tab">Internamiento</a>
+                                                            </li>
+                                                        </h:panelGroup>
+                                                    </ul>
+                                                    <div class="tab-content">
+                                                        <h:panelGroup layout="none"
+                                                                      rendered="#{not empty historialBean.consultas}">
+                                                            <div role="tabpanel"
+                                                                 class="tab-pane #{not empty historialBean.consultas ? 'active' : ''}"
+                                                                 id="divConsulta">
+                                                                <ui:include src="/WEB-INF/fragments/PagListaHistorialConsulta.xhtml" />
+                                                            </div>
+                                                        </h:panelGroup>
+                                                        <h:panelGroup layout="none"
+                                                                      rendered="#{not empty historialBean.internamientos}">
+                                                            <div role="tabpanel"
+                                                                 class="tab-pane #{empty historialBean.consultas ? 'active' : ''}"
+                                                                 id="divInternamiento">
+                                                                <ui:include src="/WEB-INF/fragments/PagListaHistorialInternamiento.xhtml" />
+                                                            </div>
+                                                        </h:panelGroup>
+                                                    </div>
+                                                </div>
+                                            </h:panelGroup>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="modalDetalleConsulta" tabindex="-1" role="dialog"
+                                     aria-labelledby="detalleConsultaLabel">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-primary">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-hidden="true">&#215;</button>
+                                                <h:panelGroup id="detalleConsultaTitulo" layout="block">
+                                                    <h4 class="modal-title" id="detalleConsultaLabel">
+                                                        Codigo Consulta:
+                                                        <h:outputText value="#{historialBean.consultaSeleccionada.codigoConsulta}" />
+                                                    </h4>
+                                                </h:panelGroup>
+                                            </div>
+                                            <h:panelGroup id="detalleConsultaContenido" layout="block">
+                                                <div class="modal-body">
+                                                    <ui:include src="/WEB-INF/fragments/PagDetalleHistorialConsulta.xhtml" />
+                                                </div>
+                                            </h:panelGroup>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="modalDetalleInternamiento" tabindex="-1" role="dialog"
+                                     aria-labelledby="detalleInternamientoLabel">
+                                    <div class="modal-dialog modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-primary">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                        aria-hidden="true">&#215;</button>
+                                                <h:panelGroup id="detalleInternamientoTitulo" layout="block">
+                                                    <h4 class="modal-title" id="detalleInternamientoLabel">
+                                                        Codigo Internamiento:
+                                                        <h:outputText value="#{historialBean.internamientoSeleccionado.codigoInternamiento}" />
+                                                    </h4>
+                                                </h:panelGroup>
+                                            </div>
+                                            <h:panelGroup id="detalleInternamientoContenido" layout="block">
+                                                <div class="modal-body">
+                                                    <ui:include src="/WEB-INF/fragments/PagDetalleHistorialInternamiento.xhtml" />
+                                                </div>
+                                            </h:panelGroup>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            //<![CDATA[
+            function historialCargado(data) {
+                if (data.status === "success") {
+                    document.getElementById("abrirModalHistorial").click();
+                }
+            }
+
+            function detalleConsultaCargado(data) {
+                if (data.status === "success") {
+                    document.getElementById("abrirModalDetalleConsulta").click();
+                }
+            }
+
+            function detalleInternamientoCargado(data) {
+                if (data.status === "success") {
+                    document.getElementById("abrirModalDetalleInternamiento").click();
+                }
+            }
+            //]]>
+        </script>
+    </ui:define>
+</ui:composition>

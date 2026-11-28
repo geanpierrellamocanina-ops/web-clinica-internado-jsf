@@ -1,0 +1,97 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+    <ui:define name="title">Medico</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header">
+                    <h:link outcome="/PagListaMedicos" title="Volver atrás"
+                            styleClass="btn btn-success btn-sm btn-circle">
+                        <i class="fa fa-arrow-left"></i>
+                    </h:link>
+                    <span>#{medicoBean.edicion ? 'Editar Medico' : 'Nuevo Medico'}</span>
+                </h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h:form id="form">
+                            <div class="form-group row">
+                                <h:outputLabel for="nombres" value="Nombres (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="nombres" value="#{medicoBean.medico.nombresMed}"
+                                                 styleClass="form-control" maxlength="40"
+                                                 onkeypress="return soloLetras(event)"
+                                                 required="true" requiredMessage="El campo es requerido." />
+                                    <h:message for="nombres" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="apellidos" value="Apellidos (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="apellidos" value="#{medicoBean.medico.apellidosMed}"
+                                                 styleClass="form-control" maxlength="50"
+                                                 onkeypress="return soloLetras(event)"
+                                                 required="true" requiredMessage="El campo es requerido." />
+                                    <h:message for="apellidos" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="telefono" value="Teléfono"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="telefono" value="#{medicoBean.medico.telefono}"
+                                                 styleClass="form-control" maxlength="9"
+                                                 onkeypress="return soloNumeros(event)"
+                                                 required="true" requiredMessage="El campo es requerido." />
+                                    <h:message for="telefono" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="especialidad" value="Especialidad (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:selectOneMenu id="especialidad"
+                                                     value="#{medicoBean.medico.codigoEspecialidad}"
+                                                     styleClass="form-control" required="true"
+                                                     requiredMessage="La especialidad es requerida.">
+                                        <f:selectItem itemLabel=":::Seleccione:::" itemValue="0"
+                                                      noSelectionOption="true" />
+                                        <f:selectItems value="#{medicoBean.especialidades}" var="e"
+                                                       itemValue="#{e.codigoEspecialidad}" itemLabel="#{e.nombre}" />
+                                    </h:selectOneMenu>
+                                    <h:message for="especialidad" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="correo" value="Correo (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="correo" 
+                                                 value="#{medicoBean.medico.correo}"
+                                                 styleClass="form-control" maxlength="30"
+                                                 required="true" requiredMessage="El campo es requerido."
+                                                 validatorMessage="Ingrese un correo válido.">
+                                        <f:validateRegex pattern=".+@.+\..+" />
+                                    </h:inputText>
+                                    <h:message for="correo" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <h:commandLink action="#{medicoBean.guardar}"
+                                           styleClass="btn btn-primary">
+                                <i class="fa fa-save"></i> Guardar
+                            </h:commandLink>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,86 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+    <h:panelGroup id="recetaSection" layout="block">
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <button type="button" id="btnAgregar" class="btn btn-success"
+                        onclick="HabilitarCampos(true)">
+                    <i class="fa fa-plus"></i> Agregar receta
+                </button>
+            </div>
+        </div>
+        <div class="form-row">
+            <table class="table table-striped table-bordered table-hover theme-table">
+                <thead class="bg-primary">
+                    <tr>
+                        <th>#</th>
+                        <th style="width: 30%">Medicina</th>
+                        <th style="width: 10%">Cantidad</th>
+                        <th>Comentario</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCampos">
+                    <ui:repeat value="#{consultaBean.recetas}" var="r" varStatus="estado">
+                        <tr>
+                            <td><h:outputText value="#{estado.index + 1}" /></td>
+                            <td><h:outputText value="#{r.nombre}" /></td>
+                            <td><h:outputText value="#{r.cantidad}" /></td>
+                            <td><h:outputText value="#{r.comentario}" /></td>
+                            <td>
+                                <h:commandLink action="#{consultaBean.quitarReceta(estado.index)}"
+                                               styleClass="btn btn-xs btn-danger">
+                                    <i class="fa fa-trash"></i>
+                                    <f:ajax execute="@this" render=":consultaForm:recetaSection" />
+                                </h:commandLink>
+                            </td>
+                        </tr>
+                    </ui:repeat>
+                    <h:panelGroup rendered="#{empty consultaBean.recetas}" layout="none">
+                        <tr><td colspan="5" class="text-center">No hay datos</td></tr>
+                    </h:panelGroup>
+                </tbody>
+                <tfoot id="crearCampos" style="display: none;">
+                    <tr>
+                        <td></td>
+                        <td>
+                            <h:selectOneMenu id="idMedicina"
+                                             value="#{consultaBean.codigoMedicinaSeleccionada}"
+                                             styleClass="form-control">
+                                <f:selectItem itemLabel=":::Seleccione:::" itemValue="0"
+                                              noSelectionOption="true" />
+                                <f:selectItems value="#{consultaBean.medicinas}" var="m"
+                                               itemValue="#{m.codigoMedicina}" itemLabel="#{m.nombre}" />
+                            </h:selectOneMenu>
+                        </td>
+                        <td>
+                            <h:inputText id="cantidad" pt:type="number"
+                                         value="#{consultaBean.cantidadReceta}"
+                                         styleClass="form-control" />
+                        </td>
+                        <td>
+                            <h:inputText id="comentario" value="#{consultaBean.comentarioReceta}"
+                                         styleClass="form-control" />
+                        </td>
+                        <td>
+                            <h:commandLink action="#{consultaBean.agregarReceta}"
+                                           styleClass="btn btn-xs btn-success">
+                                <i class="fa fa-check"></i>
+                                <f:ajax execute="@this idMedicina cantidad comentario"
+                                        render=":consultaForm:recetaSection :messages"
+                                        onevent="recetaActualizada" />
+                            </h:commandLink>
+                            <a href="#" onclick="HabilitarCampos(false); return false;"
+                               class="btn btn-xs btn-default">
+                                <i class="fa fa-undo"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </h:panelGroup>
+</ui:composition>

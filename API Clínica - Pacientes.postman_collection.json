@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "aa372110-3335-401a-84c3-0084c5f7c7ed",
+    "name": "API Clínica - Pacientes",
+    "description": "Pruebas CRUD de pacientes. Para buscar, actualizar o eliminar, cambia el código 1 en la URL por el código de un paciente de prueba.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20634270"
+  },
+  "item": [
+    {
+      "name": "Listar pacientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/web-clinica-internado/api/pacientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "web-clinica-internado",
+            "api",
+            "pacientes"
+          ]
+        },
+        "description": "Obtiene la lista de pacientes."
+      },
+      "response": []
+    },
+    {
+      "name": "Crear paciente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"codigoPaciente\": 0,\r\n  \"nombres\": \"Paciente\",\r\n  \"apellidos\": \"Prueba Postman\",\r\n  \"telefono\": \"999123456\",\r\n  \"tipoDocumento\": \"DNI\",\r\n  \"documentoIdentidad\": \"9876543210\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/web-clinica-internado/api/pacientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "web-clinica-internado",
+            "api",
+            "pacientes"
+          ]
+        },
+        "description": "Usa un documento que no esté registrado. La API responde un mensaje; busca luego el código generado en Listar pacientes."
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar paciente por código",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/web-clinica-internado/api/pacientes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "web-clinica-internado",
+            "api",
+            "pacientes",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar paciente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombres\": \"Paciente Actualizado\",\r\n  \"apellidos\": \"Prueba Postman\",\r\n  \"telefono\": \"999654321\",\r\n  \"tipoDocumento\": \"DNI\",\r\n  \"documentoIdentidad\": \"9876543211\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/web-clinica-internado/api/pacientes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "web-clinica-internado",
+            "api",
+            "pacientes",
+            "1"
+          ]
+        },
+        "description": "Cambia el 1 por el código del paciente de prueba que deseas actualizar."
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar paciente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/web-clinica-internado/api/pacientes/6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "web-clinica-internado",
+            "api",
+            "pacientes",
+            "6"
+          ]
+        },
+        "description": "Eliminación lógica. Cambia el 1 por el código de un paciente de prueba antes de enviar."
+      },
+      "response": []
+    }
+  ]
+}

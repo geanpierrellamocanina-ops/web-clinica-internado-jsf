@@ -1,0 +1,60 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <ui:define name="title">Especialidad</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header"><span>Lista de Especialidad</span></h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h:link outcome="/PagNuevaEspecialidad" title="Nuevo" styleClass="btn btn-success">
+                            <i class="fa fa-plus"></i> Nuevo
+                        </h:link>
+                        <br /><br />
+                        <div class="table-responsive mt-4">
+                            <h:form id="especialidadesForm">
+                                <p:dataTable id="dataTable" value="#{especialidadBean.especialidades}"
+                                             var="item" paginator="true" rows="10"
+                                             styleClass="table table-striped table-bordered table-hover theme-table"
+                                             emptyMessage="No hay especialidades registradas.">
+                                    <p:column headerText="Cod. Esp" sortBy="#{item.codigoEspecialidad}">
+                                        <h:outputText value="#{item.codigoEspecialidad}" />
+                                    </p:column>
+
+                                    <p:column headerText="Nombre" sortBy="#{item.nombre}">
+                                        <h:outputText value="#{item.nombre}" />
+                                    </p:column>
+
+                                    <p:column headerText="Precio" sortBy="#{item.precio}">
+                                        <h:outputText value="#{item.precio}" />
+                                    </p:column>
+
+                                    <p:column headerText="Acción" exportable="false">
+                                        <h:link outcome="/PagNuevaEspecialidad" title="Editar"
+                                                styleClass="btn btn-info">
+                                            <i class="fa fa-edit"></i>
+                                            <f:param name="id" value="#{item.codigoEspecialidad}" />
+                                        </h:link>
+                                        <h:commandLink action="#{especialidadBean.eliminar(item.codigoEspecialidad)}"
+                                                       title="Eliminar" styleClass="btn btn-danger"
+                                                       onclick="return confirm('¿Está seguro que desea eliminar la especialidad?')">
+                                            <i class="fa fa-trash"></i>
+                                        </h:commandLink>
+                                    </p:column>
+                                </p:dataTable>
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

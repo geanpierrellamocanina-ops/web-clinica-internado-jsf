@@ -1,0 +1,99 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+    <ui:define name="title">Paciente</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header">
+                    <h:link outcome="/PagListaPacientes" title="Volver atrás"
+                            styleClass="btn btn-success btn-sm btn-circle">
+                        <i class="fa fa-arrow-left"></i>
+                    </h:link>
+                    <span>#{pacienteBean.edicion ? 'Editar Paciente' : 'Nuevo Paciente'}</span>
+                </h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h:form id="form">
+                            <div class="form-group row">
+                                <h:outputLabel for="nombres" value="Nombres (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="nombres" value="#{pacienteBean.paciente.nombres}"
+                                                 styleClass="form-control" maxlength="40"
+                                                 onkeypress="return soloLetras(event)"
+                                                 required="true" requiredMessage="El campo es requerido.">
+                                        <f:validateLength maximum="40" />
+                                    </h:inputText>
+                                    <h:message for="nombres" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="apellidos" value="Apellidos (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="apellidos" value="#{pacienteBean.paciente.apellidos}"
+                                                 styleClass="form-control" maxlength="50"
+                                                 onkeypress="return soloLetras(event)"
+                                                 required="true" requiredMessage="El campo es requerido.">
+                                        <f:validateLength maximum="50" />
+                                    </h:inputText>
+                                    <h:message for="apellidos" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="telefono" value="Teléfono"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="telefono" value="#{pacienteBean.paciente.telefono}"
+                                                 styleClass="form-control" maxlength="9"
+                                                 onkeypress="return soloNumeros(event)" />
+                                    <h:message for="telefono" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="tipoDocumento" value="Tipo Documento (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:selectOneMenu id="tipoDocumento"
+                                                     value="#{pacienteBean.paciente.tipoDocumento}"
+                                                     styleClass="form-control" required="true"
+                                                     requiredMessage="Seleccione un tipo de documento.">
+                                        <f:selectItems value="#{pacienteBean.tiposDocumento}"
+                                                       var="tipo" itemValue="#{tipo}" itemLabel="#{tipo}" />
+                                    </h:selectOneMenu>
+                                    <h:message for="tipoDocumento" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="documento" value="# Documento (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-9">
+                                    <h:inputText id="documento"
+                                                 value="#{pacienteBean.paciente.documentoIdentidad}"
+                                                 styleClass="form-control" maxlength="12"
+                                                 onkeypress="return soloNumeros(event)"
+                                                 required="true" requiredMessage="El campo es requerido."
+                                                 validatorMessage="El valor minimo y maximo es de 8 a 12 digitos">
+                                        <f:validateLength minimum="8" maximum="12" />
+                                    </h:inputText>
+                                    <h:message for="documento" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <h:commandLink action="#{pacienteBean.guardar}"
+                                           styleClass="btn btn-primary">
+                                <i class="fa fa-save"></i> Guardar
+                            </h:commandLink>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

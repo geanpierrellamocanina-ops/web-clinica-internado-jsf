@@ -1,0 +1,65 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <ui:define name="title">Medicos</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header"><span>Lista de Medicos</span></h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h:link outcome="/PagNuevoMedico" title="Nuevo" styleClass="btn btn-success">
+                            <i class="fa fa-plus"></i> Nuevo
+                        </h:link>
+                        <br /><br />
+                        <div class="table-responsive">
+                            <h:form id="medicosForm">
+                                <p:dataTable id="dataTable" value="#{medicoBean.medicos}" var="item"
+                                             paginator="true" rows="10"
+                                             emptyMessage="No hay médicos registrados."
+                                             styleClass="table table-striped table-bordered table-hover theme-table">
+                                    <p:column headerText="Especialidad" sortBy="#{item.nombre}">
+                                        <h:panelGroup rendered="#{empty item.nombre}">
+                                            <span class="btn btn-danger disabled">Sin Especialidad</span>
+                                        </h:panelGroup>
+                                        <h:outputText value="#{item.nombre}" rendered="#{not empty item.nombre}" />
+                                    </p:column>
+                                    <p:column headerText="Medico" sortBy="#{item.apellidosMed}">
+                                        <h:outputText value="#{item.nombresMed} #{item.apellidosMed}" />
+                                    </p:column>
+                                    <p:column headerText="Teléfono" sortBy="#{item.telefono}">
+                                        <h:outputText value="#{item.telefono}" />
+                                    </p:column>
+                                    <p:column headerText="Correo" sortBy="#{item.correo}">
+                                        <h:outputText value="#{item.correo}" />
+                                    </p:column>
+                                    <p:column headerText="Fecha Ingreso" sortBy="#{item.fechaIngreso}">
+                                        <h:outputText value="#{item.fechaIngreso}" />
+                                    </p:column>
+                                    <p:column headerText="Acción">
+                                        <h:link outcome="/PagNuevoMedico" title="Editar" styleClass="btn btn-info">
+                                            <i class="fa fa-edit"></i>
+                                            <f:param name="id" value="#{item.codigoMedico}" />
+                                        </h:link>
+                                        <h:commandLink action="#{medicoBean.eliminar(item.codigoMedico)}"
+                                                       title="Eliminar" styleClass="btn btn-danger"
+                                                       onclick="return confirm('¿Está seguro que desea eliminar al médico?')">
+                                            <i class="fa fa-trash"></i>
+                                        </h:commandLink>
+                                    </p:column>
+                                </p:dataTable>
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

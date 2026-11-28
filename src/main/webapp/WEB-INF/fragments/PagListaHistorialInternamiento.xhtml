@@ -1,0 +1,43 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <div class="container-fluid">
+        <br />
+        <div class="table-responsive">
+            <p:dataTable id="dataTableHistorialInternamiento" value="#{historialBean.internamientos}" var="item"
+                         paginator="true" rows="10"
+                         emptyMessage="El paciente no tiene internamientos cerrados."
+                         styleClass="table table-striped table-bordered table-hover theme-table">
+                <p:column headerText="Codigo Intern." sortBy="#{item.codigoInternamiento}">
+                    <h:outputText value="#{item.codigoInternamiento}" />
+                </p:column>
+                <p:column headerText="Especialidad" sortBy="#{item.nomEsp}">
+                    <h:outputText value="#{item.nomEsp}" />
+                </p:column>
+                <p:column headerText="Médico" sortBy="#{item.nomMed}">
+                    <h:outputText value="#{item.nomMed}" />
+                </p:column>
+                <p:column headerText="Ingreso" sortBy="#{item.fechaIngreso}">
+                    <h:outputText value="#{item.fechaIngreso} #{item.horaIngreso}" />
+                </p:column>
+                <p:column headerText="Salida" sortBy="#{item.fechaSalida}">
+                    <h:outputText value="#{item.fechaSalida} #{item.horaSalida}" />
+                </p:column>
+                <p:column headerText="Costo" sortBy="#{item.totalPagar}">
+                    <h:outputText value="#{item.totalPagar}" />
+                </p:column>
+                <p:column headerText="Detalle">
+                    <h:commandLink action="#{historialBean.verDetalleInternamiento(item.codigoInternamiento)}"
+                                   styleClass="btn btn-success" title="Ver detalle">
+                        <i class="fa fa-calendar-minus-o"></i>
+                        <f:ajax execute="@this"
+                                render=":historialForm:detalleInternamientoTitulo :historialForm:detalleInternamientoContenido"
+                                onevent="detalleInternamientoCargado" />
+                    </h:commandLink>
+                </p:column>
+            </p:dataTable>
+        </div>
+    </div>
+</ui:composition>

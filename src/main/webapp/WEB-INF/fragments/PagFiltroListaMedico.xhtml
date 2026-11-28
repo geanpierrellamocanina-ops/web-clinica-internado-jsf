@@ -1,0 +1,27 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <div class="table-responsive">
+        <p:dataTable id="dataTableMedicos" value="#{consultaBean.medicos}" var="item"
+                     paginator="true" rows="5" emptyMessage="No hay médicos disponibles."
+                     styleClass="table table-striped table-bordered table-hover theme-table">
+            <p:column headerText="Seleccionar">
+                <h:commandLink action="#{consultaBean.seleccionarMedico(item)}"
+                               styleClass="btn btn-success" title="Seleccionar">
+                    <i class="fa fa-plus-circle"></i>
+                    <f:ajax execute="@this"
+                            render=":consultaForm:nombreMedico :consultaForm:codigoMedico :consultaForm:precio"
+                            onevent="seleccionMedicoCompletada" />
+                </h:commandLink>
+            </p:column>
+            <p:column headerText="Especialidad" sortBy="#{item.nombre}">
+                <h:outputText value="#{item.nombre}" />
+            </p:column>
+            <p:column headerText="Medico" sortBy="#{item.apellidosMed}">
+                <h:outputText value="#{item.nombresMed} #{item.apellidosMed}" />
+            </p:column>
+        </p:dataTable>
+    </div>
+</ui:composition>

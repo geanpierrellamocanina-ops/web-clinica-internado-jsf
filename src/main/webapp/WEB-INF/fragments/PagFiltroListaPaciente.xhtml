@@ -1,0 +1,30 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <div class="table-responsive">
+        <p:dataTable id="dataTablePacientes" value="#{consultaBean.pacientes}" var="item"
+                     paginator="true" rows="5" emptyMessage="No hay pacientes registrados."
+                     styleClass="table table-striped table-bordered table-hover theme-table">
+            <p:column headerText="Seleccionar">
+                <h:commandLink action="#{consultaBean.seleccionarPaciente(item)}"
+                               styleClass="btn btn-success" title="Seleccionar">
+                    <i class="fa fa-plus-circle"></i>
+                    <f:ajax execute="@this"
+                            render=":consultaForm:nombrePaciente :consultaForm:codigoPaciente"
+                            onevent="seleccionPacienteCompletada" />
+                </h:commandLink>
+            </p:column>
+            <p:column headerText="Paciente" sortBy="#{item.apellidos}">
+                <h:outputText value="#{item.nombres} #{item.apellidos}" />
+            </p:column>
+            <p:column headerText="Tipo Documento" sortBy="#{item.tipoDocumento}">
+                <h:outputText value="#{item.tipoDocumento}" />
+            </p:column>
+            <p:column headerText="# Documento" sortBy="#{item.documentoIdentidad}">
+                <h:outputText value="#{item.documentoIdentidad}" />
+            </p:column>
+        </p:dataTable>
+    </div>
+</ui:composition>

@@ -1,0 +1,40 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <div class="container-fluid">
+        <br />
+        <div class="table-responsive">
+            <p:dataTable id="dataTableHistorialConsulta" value="#{historialBean.consultas}" var="item"
+                         paginator="true" rows="10"
+                         emptyMessage="El paciente no tiene consultas atendidas."
+                         styleClass="table table-striped table-bordered table-hover theme-table">
+                <p:column headerText="Codigo Consulta" sortBy="#{item.codigoConsulta}">
+                    <h:outputText value="#{item.codigoConsulta}" />
+                </p:column>
+                <p:column headerText="Especialidad" sortBy="#{item.nomEsp}">
+                    <h:outputText value="#{item.nomEsp}" />
+                </p:column>
+                <p:column headerText="Médico" sortBy="#{item.nomMed}">
+                    <h:outputText value="#{item.nomMed}" />
+                </p:column>
+                <p:column headerText="Fecha Atención" sortBy="#{item.fechaAtencion}">
+                    <h:outputText value="#{item.fechaAtencion} #{item.horaAtencion}" />
+                </p:column>
+                <p:column headerText="Costo" sortBy="#{item.totalPagar}">
+                    <h:outputText value="#{item.totalPagar}" />
+                </p:column>
+                <p:column headerText="Detalle">
+                    <h:commandLink action="#{historialBean.verDetalleConsulta(item.codigoConsulta)}"
+                                   styleClass="btn btn-success" title="Ver detalle">
+                        <i class="fa fa-calendar-minus-o"></i>
+                        <f:ajax execute="@this"
+                                render=":historialForm:detalleConsultaTitulo :historialForm:detalleConsultaContenido"
+                                onevent="detalleConsultaCargado" />
+                    </h:commandLink>
+                </p:column>
+            </p:dataTable>
+        </div>
+    </div>
+</ui:composition>

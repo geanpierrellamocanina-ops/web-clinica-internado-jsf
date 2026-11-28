@@ -1,0 +1,52 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <h:panelGroup layout="block" rendered="#{not empty historialBean.consultaSeleccionada}">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label>Paciente</label>
+                                <h:outputText value="#{historialBean.consultaSeleccionada.nomPac}"
+                                              styleClass="form-control" />
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label>Médico</label>
+                                <h:outputText value="#{historialBean.consultaSeleccionada.nomMed}"
+                                              styleClass="form-control" />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label>Observación</label>
+                                <h:outputText value="#{historialBean.consultaSeleccionada.observacion}"
+                                              styleClass="form-control" />
+                            </div>
+                        </div>
+                        <p:dataTable id="dataTableRecetasHistorial" value="#{historialBean.recetas}" var="item"
+                                     paginator="true" rows="5"
+                                     emptyMessage="Esta consulta no tiene recetas."
+                                     styleClass="table table-striped table-bordered table-hover theme-table">
+                            <p:column headerText="#" sortBy="#{item.codigoMedicina}">
+                                <h:outputText value="#{item.codigoMedicina}" />
+                            </p:column>
+                            <p:column headerText="Medicina" sortBy="#{item.nombre}">
+                                <h:outputText value="#{item.nombre}" />
+                            </p:column>
+                            <p:column headerText="Cantidad" sortBy="#{item.cantidad}">
+                                <h:outputText value="#{item.cantidad}" />
+                            </p:column>
+                            <p:column headerText="Comentario" sortBy="#{item.comentario}">
+                                <h:outputText value="#{item.comentario}" />
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </h:panelGroup>
+</ui:composition>

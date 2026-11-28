@@ -1,0 +1,191 @@
+<ui:composition template="/WEB-INF/templates/base.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+    <ui:define name="title">Internamiento</ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="page-header"><span>Nuevo Internamiento</span></h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h:form id="internamientoForm">
+                            <div class="form-group row">
+                                <h:outputLabel for="nombrePaciente" value="Paciente (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="nombrePaciente"
+                                                 value="#{internamientoBean.nombrePacienteSeleccionado}"
+                                                 styleClass="form-control" readonly="true" />
+                                    <h:inputHidden id="codigoPaciente"
+                                                   value="#{internamientoBean.codigoPacienteSeleccionado}" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <button type="button" class="btn btn-success"
+                                            data-toggle="modal" data-target="#modalSelPac"
+                                            title="Consultar Pacientes">
+                                        <i class="fa fa-search-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="nombreMedico" value="Medico (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="nombreMedico"
+                                                 value="#{internamientoBean.nombreMedicoSeleccionado}"
+                                                 styleClass="form-control" readonly="true" />
+                                    <h:inputHidden id="codigoMedico"
+                                                   value="#{internamientoBean.codigoMedicoSeleccionado}" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <button type="button" class="btn btn-success"
+                                            data-toggle="modal" data-target="#modalSelMed"
+                                            title="Consultar Médicos">
+                                        <i class="fa fa-search-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="nombreCama" value="Cama (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="nombreCama"
+                                                 value="#{internamientoBean.nombreCamaSeleccionada}"
+                                                 styleClass="form-control" readonly="true" />
+                                    <h:inputHidden id="codigoCama"
+                                                   value="#{internamientoBean.codigoCamaSeleccionada}" />
+                                </div>
+                                <div class="col-sm-3">
+                                    <button type="button" class="btn btn-success"
+                                            data-toggle="modal" data-target="#modalSelCama"
+                                            title="Consultar Camas">
+                                        <i class="fa fa-search-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="precioCama" value="Costo Cama por dia (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="precioCama" value="#{internamientoBean.precioCamaSeleccionada}"
+                                                 styleClass="form-control" readonly="true" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="fechaIngreso" value="Fecha Ingreso (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="fechaIngreso" pt:type="date"
+                                                 value="#{internamientoBean.internamiento.fechaIngreso}"
+                                                 styleClass="form-control" required="true"
+                                                 requiredMessage="El campo es requerido." />
+                                    <h:message for="fechaIngreso" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <h:outputLabel for="horaIngreso" value="Hora Ingreso (*)"
+                                               styleClass="col-sm-3 col-form-label" />
+                                <div class="col-sm-6">
+                                    <h:inputText id="horaIngreso" pt:type="time"
+                                                 value="#{internamientoBean.internamiento.horaIngreso}"
+                                                 styleClass="form-control" required="true"
+                                                 requiredMessage="El campo es requerido." />
+                                    <h:message for="horaIngreso" styleClass="text-danger" />
+                                </div>
+                            </div>
+                            <h:commandLink action="#{internamientoBean.guardarInternamiento}"
+                                           styleClass="btn btn-primary">
+                                <i class="fa fa-save"></i> Guardar
+                            </h:commandLink>
+
+                            <div class="modal fade" id="modalSelPac" tabindex="-1" role="dialog"
+                                 aria-labelledby="modalPacientesLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-primary">
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                    aria-hidden="true">&#215;</button>
+                                            <h4 class="modal-title" id="modalPacientesLabel">Listado de Pacientes</h4>
+                                        </div>
+                                        <div class="modal-body">
+                                            <ui:include src="/WEB-INF/fragments/PagFiltroListaPacienteInternamiento.xhtml" />
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="modalSelMed" tabindex="-1" role="dialog"
+                                 aria-labelledby="modalMedicosLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-primary">
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                    aria-hidden="true">&#215;</button>
+                                            <h4 class="modal-title" id="modalMedicosLabel">Listado de Medicos</h4>
+                                        </div>
+                                        <div class="modal-body">
+                                            <ui:include src="/WEB-INF/fragments/PagFiltroListaMedicoInternamiento.xhtml" />
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="modalSelCama" tabindex="-1" role="dialog"
+                                 aria-labelledby="modalCamasLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-primary">
+                                            <button type="button" class="close" data-dismiss="modal"
+                                                    aria-hidden="true">&#215;</button>
+                                            <h4 class="modal-title" id="modalCamasLabel">Listado de Camas</h4>
+                                        </div>
+                                        <div class="modal-body">
+                                            <ui:include src="/WEB-INF/fragments/PagFiltroListaCama.xhtml" />
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </h:form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            //<![CDATA[
+            function seleccionPacienteInternamientoCompletada(data) {
+                if (data.status === "success") {
+                    document.querySelector("#modalSelPac [data-dismiss='modal']").click();
+                }
+            }
+
+            function seleccionMedicoInternamientoCompletada(data) {
+                if (data.status === "success") {
+                    document.querySelector("#modalSelMed [data-dismiss='modal']").click();
+                }
+            }
+
+            function seleccionCamaCompletada(data) {
+                if (data.status === "success") {
+                    document.querySelector("#modalSelCama [data-dismiss='modal']").click();
+                }
+            }
+            //]]>
+        </script>
+    </ui:define>
+</ui:composition>

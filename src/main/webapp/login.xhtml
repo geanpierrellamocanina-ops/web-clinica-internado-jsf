@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:pt="jakarta.faces.passthrough"
+      xmlns:p="primefaces">
+    <h:head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Login</title>
+        <h:outputStylesheet library="theme" name="css/bootstrap.min.css" />
+        <h:outputStylesheet library="theme" name="css/metisMenu.min.css" />
+        <h:outputStylesheet library="theme" name="css/startmin.css" />
+        <h:outputStylesheet library="theme" name="css/font-awesome.min.css" />
+        <h:outputStylesheet library="theme" name="css/errorInput.css" />
+        <h:outputStylesheet library="app" name="css/clinic.css" />
+        <style type="text/css">
+            body {
+                background: url("#{resource['theme:img/fondo.jpg']}") no-repeat center top;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-md-offset-4">
+                    <div class="login-panel panel panel-default">
+                        <div class="panel-body">
+                            <div class="text-center">
+                                <h:graphicImage library="theme" name="img/avatar.png"
+                                                styleClass="img-rounded login-avatar" />
+                            </div>
+                            <h:form id="loginForm">
+                                <p:growl id="messages" showDetail="true" showSummary="true"
+                                         globalOnly="true" life="5000" sticky="false">
+                                    <p:autoUpdate />
+                                </p:growl>
+                                <fieldset>
+                                    <div class="form-group">
+                                        <h:outputLabel for="correo" value="Correo Electrónico" />
+                                        <h:inputText id="correo" value="#{loginBean.correo}"
+                                                     styleClass="form-control" pt:type="email"
+                                                     required="true"
+                                                     requiredMessage="Ingresa tu correo." />
+                                        <h:message for="correo" styleClass="validation-message" />
+                                    </div>
+                                    <div class="form-group">
+                                        <h:outputLabel for="clave" value="Contraseña" />
+                                        <h:inputSecret id="clave" value="#{loginBean.clave}"
+                                                       styleClass="form-control" required="true"
+                                                       requiredMessage="Ingresa tu contraseña." />
+                                        <h:message for="clave" styleClass="validation-message" />
+                                    </div>
+                                    <h:commandLink action="#{loginBean.ingresar}"
+                                                   styleClass="btn btn-lg btn-primary btn-block">
+                                        <i class="fa fa-sign-in"></i> Iniciar Sesión
+                                    </h:commandLink>
+                                </fieldset>
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </h:body>
+</html>

@@ -1,0 +1,43 @@
+.theme-table {
+    width: 100% !important;
+}
+
+.form-control[readonly] {
+    background-color: #fff;
+    cursor: default;
+}
+
+.btn.btn-primary {
+    color: #fff;
+    background-color: #337ab7;
+    border-color: #2e6da4;
+}
+
+.btn.btn-primary:hover,
+.btn.btn-primary:focus,
+.btn.btn-primary:active {
+    color: #fff;
+    background-color: #286090;
+    border-color: #204d74;
+}
+
+.dataTables_wrapper {
+    width: 100%;
+}
+
+.login-panel .panel-body {
+    padding: 25px;
+}
+
+.login-avatar {
+    margin-bottom: 20px;
+    max-height: 100px;
+}
+
+.validation-message {
+    color: #a94442;
+}
+
+.modal .table-responsive {
+    min-height: 120px;
+}

@@ -1,0 +1,37 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="primefaces">
+    <div class="table-responsive">
+        <p:dataTable id="dataTableCama" value="#{internamientoBean.camas}" var="item"
+                     paginator="true" rows="5" emptyMessage="No hay camas registradas."
+                     styleClass="table table-striped table-bordered table-hover theme-table">
+            <p:column headerText="Seleccionar">
+                <h:commandLink action="#{internamientoBean.seleccionarCama(item)}"
+                               styleClass="btn btn-success" title="Seleccionar"
+                               rendered="#{internamientoBean.esCamaDisponible(item)}">
+                    <i class="fa fa-plus-circle"></i>
+                    <f:ajax execute="@this"
+                            render=":internamientoForm:nombreCama :internamientoForm:codigoCama :internamientoForm:precioCama"
+                            onevent="seleccionCamaCompletada" />
+                </h:commandLink>
+                <h:outputText value="-" styleClass="btn btn-danger disabled"
+                              rendered="#{not internamientoBean.esCamaDisponible(item)}" />
+            </p:column>
+            <p:column headerText="Categoria" sortBy="#{item.categoria}">
+                <h:outputText value="#{item.categoria}" />
+            </p:column>
+            <p:column headerText="# Cama" sortBy="#{item.numeroCama}">
+                <h:outputText value="#{item.numeroCama}" />
+            </p:column>
+            <p:column headerText="Precio por dia" sortBy="#{item.precioDia}">
+                <h:outputText value="#{item.precioDia}" />
+            </p:column>
+            <p:column headerText="Estado" sortBy="#{item.estado}">
+                <h:outputText value="#{item.estado}" styleClass="badge"
+                              style="#{internamientoBean.esCamaDisponible(item) ? 'background-color: green;' : 'background-color: red;'}" />
+            </p:column>
+        </p:dataTable>
+    </div>
+</ui:composition>

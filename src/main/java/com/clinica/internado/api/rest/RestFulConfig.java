@@ -1,14 +1,17 @@
 package com.clinica.internado.api.rest;
 
-import org.glassfish.jersey.jackson.JacksonFeature;
-import org.glassfish.jersey.server.ResourceConfig;
 import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+import java.util.HashSet;
+import java.util.Set;
 
 @ApplicationPath("/api")
-public class RestFulConfig extends ResourceConfig {
+public class RestFulConfig extends Application {
 
-    public RestFulConfig() {
-        register(PacienteResource.class);
-        register(JacksonFeature.class);
+    @Override
+    public Set<Class<?>> getClasses() {
+        Set<Class<?>> resources = new HashSet<>();
+        resources.add(PacienteResource.class);
+        return resources;
     }
 }
